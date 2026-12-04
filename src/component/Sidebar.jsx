@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import {
   LayoutDashboard,
   ChevronDown,
@@ -72,7 +72,7 @@ const GROUPS = [
     items: [
       { label: "Campaigns", icon: Megaphone, to: "/campaigns" },
       { label: "Coupons", icon: Ticket, to: "/coupons" },
-      { label: "Email Marketing", icon: Mail, to: "/email-marketing" },
+      { label: "Email Marketing", icon: Mail, to: "/email" },
     ],
   },
   {
@@ -114,22 +114,22 @@ export default function Sidebar() {
         <p className="text-sm text-gray-400">khamba.com</p>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-4">
+      <nav className="hide-scrollbar flex-1 overflow-y-auto px-3 py-4">
         {GROUPS.map((group) => (
           <div key={group.title} className="mb-5">
             <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
               {group.title}
             </p>
+
             <ul className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
 
-                // Items with children (Dashboards) open and close when tapped
                 if (item.children) {
                   return (
                     <li key={item.label}>
                       <button
-                        onClick={() => setDashboardsOpen((o) => !o)}
+                        onClick={() => setDashboardsOpen((open) => !open)}
                         aria-expanded={dashboardsOpen}
                         className={rowClass}
                       >
@@ -137,15 +137,22 @@ export default function Sidebar() {
                         <span className="flex-1">{item.label}</span>
                         <ChevronDown
                           size={18}
-                          className={`transition-transform ${dashboardsOpen ? "rotate-180" : ""}`}
+                          className={`transition-transform ${
+                            dashboardsOpen ? "rotate-180" : ""
+                          }`}
                         />
                       </button>
+
                       {dashboardsOpen && (
                         <ul className="ml-9 mt-1 space-y-1">
-                          {item.children.map((c) => (
-                            <li key={c.to}>
-                              <NavLink to={c.to} end className={linkClass}>
-                                {c.label}
+                          {item.children.map((child) => (
+                            <li key={child.to}>
+                              <NavLink
+                                to={child.to}
+                                end
+                                className={linkClass}
+                              >
+                                {child.label}
                               </NavLink>
                             </li>
                           ))}
@@ -175,10 +182,13 @@ export default function Sidebar() {
       </nav>
 
       <div className="border-t border-white/10 p-3">
-        <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[15px] text-red-400 hover:bg-red-400/10">
+        <Link
+          to="/login"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[15px] text-red-400 transition-colors hover:bg-red-400/10"
+        >
           <LogOut size={18} />
           Logout
-        </button>
+        </Link>
       </div>
     </aside>
   );

@@ -13,9 +13,9 @@ export default function DashboardLayout() {
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-[#0b0c0f]">
       <Sidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <Topbar darkMode={dark} onToggleTheme={() => setDark((d) => !d)} />
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="hide-scrollbar flex-1 overflow-y-auto p-6">
           <Outlet />
         </main>
       </div>
