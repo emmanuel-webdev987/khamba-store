@@ -30,7 +30,7 @@ import Logout from "./pages/Logout";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/khamba-store">
       <Routes>
         <Route path="/login" element={<Logout />} />
 
@@ -61,7 +61,6 @@ function App() {
           <Route path="/integrations" element={<Integrations />} />
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/help" element={<Help />} />
-          
         </Route>
       </Routes>
     </BrowserRouter>
